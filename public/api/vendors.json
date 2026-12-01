@@ -87,5 +87,183 @@
         "available": true
       }
     ]
+  },
+  {
+    "id": "2425961-mohammad",
+    "name": "Mohammad",
+    "location": "Mahallah Bilal Cafe",
+    "openHours": "11:00 am - 10:00 pm",
+    "isOpen": true,
+    "menu": [
+      {
+        "id": "2425961-moh1",
+        "name": "Crispy Chicken Chop",
+        "price": 10.5,
+        "category": "Main Course",
+        "popular": true,
+        "available": true
+      },
+      {
+        "id": "2425961-moh2",
+        "name": "Grilled Black Pepper Chicken",
+        "price": 11.5,
+        "category": "Main Course",
+        "popular": true,
+        "available": true
+      },
+      {
+        "id": "2425961-moh3",
+        "name": "Spaghetti Bolognese",
+        "price": 9.0,
+        "category": "Pasta",
+        "popular": true,
+        "available": true
+      },
+      {
+        "id": "2425961-moh4",
+        "name": "Spaghetti Carbonara",
+        "price": 9.5,
+        "category": "Pasta",
+        "popular": false,
+        "available": true
+      },
+      {
+        "id": "2425961-moh5",
+        "name": "Classic Beef Smash Burger",
+        "price": 11.0,
+        "category": "Burgers",
+        "popular": true,
+        "available": true
+      },
+      {
+        "id": "2425961-moh6",
+        "name": "Crispy Zinger Chicken Burger",
+        "price": 9.5,
+        "category": "Burgers",
+        "popular": false,
+        "available": true
+      },
+      {
+        "id": "2425961-moh7",
+        "name": "Fish and Chips",
+        "price": 12.0,
+        "category": "Main Course",
+        "popular": false,
+        "available": true
+      },
+      {
+        "id": "2425961-moh8",
+        "name": "Grilled Lamb Chop",
+        "price": 16.5,
+        "category": "Main Course",
+        "popular": true,
+        "available": true
+      },
+      {
+        "id": "2425961-moh9",
+        "name": "Cheesy Beef Lasagna",
+        "price": 11.0,
+        "category": "Pasta",
+        "popular": false,
+        "available": true
+      },
+      {
+        "id": "2425961-moh10",
+        "name": "Loaded Cheesy Fries & Wedges",
+        "price": 6.5,
+        "category": "Sides",
+        "popular": false,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "2425961-hakimi",
+    "name": "Hakimi",
+    "location": "Mahallah Ali Cafe",
+    "openHours": "7:30 am - 9:30 pm",
+    "isOpen": true,
+    "menu": [
+      {
+        "id": "2425961-hak1",
+        "name": "Nasi Lemak Biasa",
+        "price": 3.5,
+        "category": "Nasi Lemak",
+        "popular": true,
+        "available": true
+      },
+      {
+        "id": "2425961-hak2",
+        "name": "Nasi Lemak Ayam Goreng Berempah",
+        "price": 7.5,
+        "category": "Nasi Lemak",
+        "popular": true,
+        "available": true
+      },
+      {
+        "id": "2425961-hak3",
+        "name": "Nasi Lemak Sambal Sotong",
+        "price": 8.0,
+        "category": "Nasi Lemak",
+        "popular": false,
+        "available": true
+      },
+      {
+        "id": "2425961-hak4",
+        "name": "Nasi Ayam Penyet",
+        "price": 8.5,
+        "category": "Rice Dishes",
+        "popular": true,
+        "available": true
+      },
+      {
+        "id": "2425961-hak5",
+        "name": "Nasi Goreng Kampung",
+        "price": 6.5,
+        "category": "Fried Rice",
+        "popular": true,
+        "available": true
+      },
+      {
+        "id": "2425961-hak6",
+        "name": "Nasi Goreng Pattaya",
+        "price": 7.0,
+        "category": "Fried Rice",
+        "popular": false,
+        "available": true
+      },
+      {
+        "id": "2425961-hak7",
+        "name": "Nasi Kerabu Ayam Percik",
+        "price": 9.0,
+        "category": "Rice Dishes",
+        "popular": true,
+        "available": true
+      },
+      {
+        "id": "2425961-hak8",
+        "name": "Mee Goreng Mamak",
+        "price": 6.0,
+        "category": "Noodles",
+        "popular": false,
+        "available": true
+      },
+      {
+        "id": "2425961-hak9",
+        "name": "Soto Ayam Bergedil",
+        "price": 6.5,
+        "category": "Noodles & Soup",
+        "popular": false,
+        "available": true
+      },
+      {
+        "id": "2425961-hak10",
+        "name": "Lontong Kuah Lodeh",
+        "price": 5.5,
+        "category": "Traditional",
+        "popular": false,
+        "available": true
+      }
+    ]
   }
 ]

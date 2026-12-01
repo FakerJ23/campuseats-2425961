@@ -5,6 +5,7 @@ import { CartProvider } from './context/CartProvider.jsx'
 import CartPage from './components/CartPage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
+import SeedPage from './pages/SeedPage.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
 import { Layout, HomePage, VendorPage, OrdersPage, NotFoundPage } from './pages/Pages.jsx'
 
@@ -19,6 +20,7 @@ function App() {
               <Route path="vendor/:id" element={<VendorPage />} />
               <Route path="login" element={<LoginPage />} />
               <Route path="register" element={<RegisterPage />} />
+              {import.meta.env.DEV && <Route path="seed" element={<SeedPage />} />}
               
               {/* Protected Routes */}
               <Route element={<ProtectedRoute />}>
