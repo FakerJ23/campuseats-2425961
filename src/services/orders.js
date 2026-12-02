@@ -12,6 +12,8 @@ import {
 } from 'firebase/firestore'
 import { db } from '../firebase.js'
 
+export const STATUSES = ['Received', 'Preparing', 'Ready', 'Collected']
+
 // Create: One order per vendor in the cart, all in a single batch.
 export async function placeOrders(user, cart, details) {
   const byVendor = new Map()
@@ -30,6 +32,7 @@ export async function placeOrders(user, cart, details) {
       pickupTime: details.pickupTime,
       vendorId,
       vendorName: lines[0].item.vendorName,
+      vendorOwnerUid: lines[0].item.vendorOwnerUid ?? null,
       items: lines.map(({ item, qty }) => ({
         itemId: item.id,
         name: item.name,
@@ -46,7 +49,6 @@ export async function placeOrders(user, cart, details) {
 
 // Read live: Only this student's orders, newest first
 export function subscribeToMyOrders(uid, onData, onError) {
-  // TODO 3: Query only this student's orders
   const q = query(collection(db, 'orders'), where('studentUid', '==', uid))
 
   return onSnapshot(
@@ -65,6 +67,30 @@ export function subscribeToMyOrders(uid, onData, onError) {
   )
 }
 
+// Read live: Incoming orders for this vendor owner across all their stalls
+export function subscribeToVendorOrders(ownerUid, onData, onError) {
+  const q = query(collection(db, 'orders'), where('vendorOwnerUid', '==', ownerUid))
+
+  return onSnapshot(
+    q,
+    (snapshot) => {
+      const orders = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }))
+      orders.sort(
+        (a, b) =>
+          (b.createdAt?.toMillis?.() ?? Date.now()) -
+          (a.createdAt?.toMillis?.() ?? Date.now()),
+      )
+      onData(orders)
+    },
+    onError,
+  )
+}
+
+// Update: Vendor advances order status
+export function updateOrderStatus(orderId, status) {
+  return updateDoc(doc(db, 'orders', orderId), { status })
+}
+
 // Update: Change pickup time
 export function changePickupTime(orderId, pickupTime) {
   return updateDoc(doc(db, 'orders', orderId), { pickupTime })
@@ -72,6 +98,5 @@ export function changePickupTime(orderId, pickupTime) {
 
 // Delete: Cancel order
 export function cancelOrder(orderId) {
-  // TODO 5: Remove the document orders/{orderId}
   return deleteDoc(doc(db, 'orders', orderId))
 }

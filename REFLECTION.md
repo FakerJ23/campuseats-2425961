@@ -13,3 +13,14 @@ Answer each question in 1–3 sentences, in your own words.
 
 4. Name one benefit of splitting the UI into small components.
     Reusability. Instead of writing the same long chunk of code over and over, you can build a small piece (like a button or a product card) once and just plug it in wherever you need it in the app. It makes the code much cleaner and easier to fix if something breaks.
+
+    ## Week 7
+
+1. **Client-Side Route Guards vs. Firestore Security Rules:**
+   Client-side route guards (`RoleRoute`) improve user experience by redirecting unauthorized users away from pages like `/dashboard` and `/admin`, while Firestore Security Rules enforce actual backend authorization on the database so unauthorized reads or writes are blocked even if someone bypasses the UI.
+
+2. **Atomic Batch Updates in `approveVendor`:**
+   `approveVendor` uses `writeBatch` to set `approved: true` on the vendor document and `role: 'vendor'` on the user's profile together. This ensures both updates succeed or fail atomically, preventing inconsistent states where a shop is approved without granting its owner vendor access.
+
+3. **Category Filter and Write Protection (Digit 1 Feature):**
+   Menu category filtering uses a server-side Firestore `where('category', '==', category)` query, while the `/vendors/{vendorId}/menu/{itemId}` security rule restricts writes to the shop owner (`vendorOwner(vendorId) == request.auth.uid`) or an admin, preventing students from modifying item categories or prices.

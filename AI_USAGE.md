@@ -26,3 +26,21 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - What I asked for: Help creating custom hooks (`useLocalStorage`, `useVendors`), setting up the `CartContext`, configuring React Router, and fixing import errors.
 - What I kept, changed or rejected, and why: I kept all the suggested file structures and code for the hooks, context, and pages because they correctly matched the lab requirements. I had to adjust my file locations to fix import errors.
 - One thing the AI got wrong and how I fixed it: The AI provided the code, but I initially placed the files in the wrong directories or missed creating `useVendors.js` and `useLocalStorage.js`, causing Vite import crashes. I fixed this by ensuring the files were correctly placed inside the `src/hooks/` folder.
+
+## Week 5
+- Tool(s): Gemini
+- What I asked for: Guidance setting up AuthContext, AuthProvider, protected routes, and user-persisted category preferences.
+- What I kept, changed or rejected, and why: Kept all provider and routing patterns; integrated `ce-category-<uid>` key format for persistent category filtering per user.
+- One thing the AI got wrong and how I fixed it: Ensured `ProtectedRoute` handles the initial `loading` state to avoid flashing `/login` on refresh.
+
+## Week 6
+- **Tools:** Gemini
+- **What I asked:** How to structure Firestore real-time `onSnapshot` listeners for vendors and menu subcollections, batch-write multi-vendor orders in `placeOrders`, implement `changePickupTime` and `cancelOrder` (`updateDoc`/`deleteDoc`), and query menu items by category (`where('category', '==', cat)`) for my Digit 1 personal feature.
+- **What I kept or changed:** Kept the service-layer separation in `src/services/vendors.js` and `src/services/orders.js` with `useEffect` unsubscribe cleanup functions, and added null checks (`order.createdAt ? order.createdAt.toDate().toLocaleString('en-MY') : 'just now'`) so newly placed orders render cleanly before `serverTimestamp()` resolves.
+- **One thing the AI got wrong:** Initially suggested combining `where('studentUid', '==', uid)` with `orderBy('createdAt', 'desc')` directly in the Firestore query, which threw a missing composite index error; changed it to sort the mapped array in JavaScript instead.
+
+## Week 7
+- **Tools:** Gemini
+- **What I asked:** How to scaffold and debug role-based route guards (`RoleRoute.jsx`), vendor onboarding (`BecomeVendorPage.jsx`), admin approval (`AdminPage.jsx`), unified multi-stall vendor dashboard management (`DashboardPage.jsx`, `MenuManager.jsx`, `VendorOrders.jsx`), order owner linking (`orders.js`), and Firestore Security Rules.
+- **What I kept or changed:** Kept the `writeBatch` atomic approval flow (`approveVendor`), `vendorOwnerUid` denormalization on orders, and server-side security rules restricting menu writes to `vendorOwner(vendorId) == request.auth.uid` or admins.
+- **One thing the AI got wrong:** Used `react-router-dom` imports in `RoleRoute.jsx` initially instead of `react-router` (v7), which caused a module resolution error until updated to `react-router`.

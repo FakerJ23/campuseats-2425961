@@ -6,7 +6,11 @@ import CartPage from './components/CartPage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
 import SeedPage from './pages/SeedPage.jsx'
+import BecomeVendorPage from './pages/BecomeVendorPage.jsx'
+import DashboardPage from './pages/DashboardPage.jsx'
+import AdminPage from './pages/AdminPage.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
+import RoleRoute from './components/RoleRoute.jsx'
 import { Layout, HomePage, VendorPage, OrdersPage, NotFoundPage } from './pages/Pages.jsx'
 
 function App() {
@@ -20,13 +24,28 @@ function App() {
               <Route path="vendor/:id" element={<VendorPage />} />
               <Route path="login" element={<LoginPage />} />
               <Route path="register" element={<RegisterPage />} />
-              {import.meta.env.DEV && <Route path="seed" element={<SeedPage />} />}
-              
-              {/* Protected Routes */}
+
+              {/* Protected Routes (any logged-in user) */}
               <Route element={<ProtectedRoute />}>
                 <Route path="cart" element={<CartPage />} />
                 <Route path="orders" element={<OrdersPage />} />
+                <Route path="become-vendor" element={<BecomeVendorPage />} />
               </Route>
+
+              {/* Vendor-only Routes */}
+              <Route element={<RoleRoute roles={['vendor']} />}>
+                <Route path="dashboard" element={<DashboardPage />} />
+              </Route>
+
+              {/* Admin-only Routes */}
+              <Route element={<RoleRoute roles={['admin']} />}>
+                <Route path="admin" element={<AdminPage />} />
+              </Route>
+              {import.meta.env.DEV && (
+                <Route element={<RoleRoute roles={['admin']} />}>
+                  <Route path="seed" element={<SeedPage />} />
+                </Route>
+              )}
 
               <Route path="*" element={<NotFoundPage />} />
             </Route>
