@@ -24,3 +24,17 @@ Answer each question in 1–3 sentences, in your own words.
 
 3. **Category Filter and Write Protection (Digit 1 Feature):**
    Menu category filtering uses a server-side Firestore `where('category', '==', category)` query, while the `/vendors/{vendorId}/menu/{itemId}` security rule restricts writes to the shop owner (`vendorOwner(vendorId) == request.auth.uid`) or an admin, preventing students from modifying item categories or prices.
+
+   ## Week 8
+
+1. **Tests Written and Bugs Caught:**
+   - `validation.test.js` verifies valid checkout inputs, missing fields, and rejects out-of-hours pickup times like `23:15` (catching boundary bugs where orders could be placed after closing).
+   - `MenuItemCard.test.jsx` checks price formatting (`RM 7.50`), `onAdd` click callbacks, and ensures sold-out items disable the button (catching regressions where unavailable food could still be added to the cart).
+   - `ProtectedRoute.test.jsx` mocks `useAuth` to verify unauthenticated guests redirect to `/login` while signed-in users reach `/orders` (catching broken route protection).
+   - `features.test.js` tests `filterMenuByCategory` (Digit 1) across specific categories, `"All"`, and unknown categories (catching edge-case crashes or broken reset behavior).
+
+2. **Deployment Steps, Live URL, and Issue Resolved:**
+   I installed `firebase-tools`, authenticated with `firebase login`, initialized Hosting (`public: "dist"`, single-page app rewrite enabled) via `firebase init hosting`, and deployed using `npm run deploy` (`vite build && firebase deploy`). The live app is hosted at `https://campuseats-2425961.web.app`. During deployment, `firebase deploy` failed because `firestore.rules` was missing locally in the project root; creating `firestore.rules` with our Week 7 rules allowed both Hosting and Firestore rules to deploy cleanly.
+
+3. **One Decision from Weeks 5–8 I Would Make Differently:**
+   I would extract pure validation and filtering helpers (`validateCheckout` and `filterMenuByCategory`) into standalone modules (`src/validation.js` and `src/features.js`) and pass callbacks like `onAdd` as props from the start, rather than keeping validation inside `CheckoutForm` and reading `useCart()` directly inside `MenuItemCard`. Separating pure logic and keeping presentational cards stateless makes memoization (`React.memo`) effective immediately and allows unit and component tests to run without extra context wrappers.

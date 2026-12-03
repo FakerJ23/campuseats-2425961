@@ -1,8 +1,10 @@
-// src/pages/Pages.jsx
+import { Suspense, useMemo } from 'react'
 import { Outlet, useParams, useSearchParams, Link } from 'react-router'
 import { useVendors } from '../hooks/useVendors.js'
 import { useVendor } from '../hooks/useVendor.js'
 import { useMyOrders } from '../hooks/useMyOrders.js'
+import { useCart } from '../hooks/useCart.js'
+import { filterMenuByCategory } from '../features.js'
 import Header from '../components/Header.jsx'
 import Footer from '../components/Footer.jsx'
 import VendorCard from '../components/VendorCard.jsx'
@@ -16,7 +18,9 @@ export function Layout() {
     <div className="app-layout">
       <Header />
       <main className="container">
-        <Outlet />
+        <Suspense fallback={<Loading />}>
+          <Outlet />
+        </Suspense>
       </main>
       <Footer />
     </div>
@@ -46,16 +50,21 @@ export function VendorPage() {
   const [searchParams, setSearchParams] = useSearchParams()
   const activeCategory = searchParams.get('cat') || 'All'
   const { vendor, menu, categories, loading, error } = useVendor(id, activeCategory)
+  const { addToCart } = useCart()
+
+  const items = useMemo(() => {
+    if (!vendor) return []
+    const filtered = filterMenuByCategory(menu, activeCategory)
+    return filtered.map((item) => ({
+      ...item,
+      vendorName: vendor.name,
+      vendorOwnerUid: vendor.ownerUid ?? null,
+    }))
+  }, [menu, activeCategory, vendor])
 
   if (loading) return <Loading />
   if (error) return <ErrorMessage message={error} onRetry={() => window.location.reload()} />
   if (!vendor) return <p>Vendor not found. <Link to="/">Back to vendors</Link></p>
-
-  const items = menu.map((item) => ({
-    ...item,
-    vendorName: vendor.name,
-    vendorOwnerUid: vendor.ownerUid ?? null,
-  }))
 
   return (
     <section>
@@ -75,7 +84,7 @@ export function VendorPage() {
       </div>
       <div className="grid">
         {items.map((item) => (
-          <MenuItemCard key={item.id} item={item} />
+          <MenuItemCard key={item.id} item={item} onAdd={addToCart} />
         ))}
       </div>
     </section>

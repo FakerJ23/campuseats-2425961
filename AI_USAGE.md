@@ -44,3 +44,9 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - **What I asked:** How to scaffold and debug role-based route guards (`RoleRoute.jsx`), vendor onboarding (`BecomeVendorPage.jsx`), admin approval (`AdminPage.jsx`), unified multi-stall vendor dashboard management (`DashboardPage.jsx`, `MenuManager.jsx`, `VendorOrders.jsx`), order owner linking (`orders.js`), and Firestore Security Rules.
 - **What I kept or changed:** Kept the `writeBatch` atomic approval flow (`approveVendor`), `vendorOwnerUid` denormalization on orders, and server-side security rules restricting menu writes to `vendorOwner(vendorId) == request.auth.uid` or admins.
 - **One thing the AI got wrong:** Used `react-router-dom` imports in `RoleRoute.jsx` initially instead of `react-router` (v7), which caused a module resolution error until updated to `react-router`.
+
+## Week 8
+- **Tools:** Gemini
+- **What I asked:** How to configure Vitest with `jsdom`, optimize re-renders using `React.memo`, `useCallback`, `useMemo`, and `React.lazy`, write unit/component tests for `validateCheckout`, `MenuItemCard`, `ProtectedRoute`, and `filterMenuByCategory` (Digit 1), and deploy to Firebase Hosting.
+- **What I kept or changed:** Kept the memoized `MenuItemCard` with `onAdd` passed via props, `useCallback`/`useMemo` in `CartProvider`, lazy-loaded chunks for `DashboardPage`/`AdminPage`/`SeedPage` with `<Suspense>` in `Layout`, and the 4 test suites in `src/__tests__/`.
+- **One thing the AI got wrong:** Initially configured `npm run deploy` before creating a local `firestore.rules` file in the repo root, causing `firebase deploy` to fail until `firestore.rules` was saved locally.
